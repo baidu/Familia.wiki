@@ -1,1 +1,1 @@
-Welcome to the Familia wiki!
+[Reference](https://github.com/baidu/Familia/wiki/Reference)
