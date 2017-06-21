@@ -8,6 +8,8 @@
 # 主题模型概览
 
 给定一批文档作为训练语料，主题模型可以经过统计分析，得到一些抽象的主题信息。所谓“主题”，通常是指一个概念、一个方面，在主题模型中，“主题”表现为一系列的单词，是在这些单词上的概率分布。Blei等人在2003年提出的Latent Dirichlet Allocation（LDA）是最具代表性的主题模型。
+![表1](https://github.com/baidu/Familia/wiki/img/figure1.png)
+
 
 [相关论文](https://github.com/baidu/Familia/wiki/Reference)
 
