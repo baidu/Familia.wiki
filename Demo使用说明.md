@@ -86,9 +86,9 @@
     交流                               包括
 
 其中，第一列为基于embedding的结果，第二列为基于多项分布的结果，均按照在主题中的重要程度从大到小的顺序排序。
-可通过更改脚本中`--work_dir`和`--emb_file`的配置选择其他TWE模型，`--topic_words_file`配置主题模型的主题结果，如
+可通过更改脚本中`--model_dir`和`--emb_file`的配置选择其他TWE模型，`--topic_words_file`配置主题模型的主题结果，如
 
-    --work_dir="./model/news/" --emb_file="news_twe_lda.model" --topic_words_file="topic_words.lda.txt" # 选用新闻LDA主题模型训练得到TWE模型以及对应的主题展现结果
+    --model_dir="./model/news/" --emb_file="news_twe_lda.model" --topic_words_file="topic_words.lda.txt" # 选用新闻LDA主题模型训练得到TWE模型以及对应的主题展现结果
 
 ### 邻近词查询
 
@@ -110,6 +110,6 @@
     五人制            0.784913
     足球新闻          0.783203
 
-其中，每一行为一个词，数字表示该词与输入词的cosine距离，按照从大到小的顺序排序。可通过更改脚本中`--work_dir`配置选择其他模型，`--emb_file`配置选择对应的词向量模型文件，`--top_k`配置展现词的个数，如
+其中，每一行为一个词，数字表示该词与输入词的cosine距离，按照从大到小的顺序排序。可通过更改脚本中`--model_dir`配置选择其他模型，`--emb_file`配置选择对应的词向量模型文件，`--top_k`配置展现词的个数，如
 
-    ./word_distance_demo --work_dir="./model/news" --emb_file="news_twe_lda.model" --top_k=20
+    ./word_distance_demo --model_dir="./model/news" --emb_file="news_twe_lda.model" --top_k=20
