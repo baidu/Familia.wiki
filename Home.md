@@ -22,7 +22,7 @@
 
 # 使用文档
 
-[Demo使用说明](https://github.com/baidu/Familia/wiki/Demo%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E)
+[Demo使用文档](https://github.com/baidu/Familia/wiki/Demo%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E)
 
 # 参考文献
 
