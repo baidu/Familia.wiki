@@ -1,4 +1,3 @@
-<script type="text/javascript" src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=default"></script>
 # 引言
 
 
@@ -73,6 +72,5 @@ LDA是一个无监督的训练模型，支持在长文本数据上进行语义�
 
 ![公式1](https://github.com/baidu/Familia/wiki/img/formula1.png)
 
-其中q表示query，c表示content，w表示q中的词，z表示主题。
-$$x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$$
+其中q表示query，c表示content，w表示q中的词，![](http://latex.codecogs.com/gif.latex?\\z_k) 表示主题。
 
