@@ -72,5 +72,5 @@ LDA是一个无监督的训练模型，支持在长文本数据上进行语义�
 
 ![公式1](https://github.com/baidu/Familia/wiki/img/formula1.png)
 
-其中q表示query，c表示content，w表示q中的词，![](http://latex.codecogs.com/gif.latex?\\z_k) 表示主题。
+其中q表示query，c表示content，w表示q中的词，![](http://latex.codecogs.com/gif.latex?z_k) 表示主题。
 
