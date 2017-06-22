@@ -19,13 +19,11 @@ LDA是一个无监督的训练模型，支持在长文本数据上进行语义�
 
 
 
-# 应用案例
+# 应用范式
 
 [语义表示](https://github.com/baidu/Familia/wiki/%E8%AF%AD%E4%B9%89%E8%A1%A8%E7%A4%BA%E5%BA%94%E7%94%A8%E4%BB%8B%E7%BB%8D)
 
 [语义匹配](https://github.com/baidu/Familia/wiki/%E8%AF%AD%E4%B9%89%E5%8C%B9%E9%85%8D%E5%BA%94%E7%94%A8%E4%BB%8B%E7%BB%8D)
-
-[数据可视化](https://github.com/baidu/Familia/wiki/%E6%95%B0%E6%8D%AE%E5%8F%AF%E8%A7%86%E5%8C%96)
 
 # 使用文档
 
