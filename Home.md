@@ -74,3 +74,17 @@ LDA是一个无监督的训练模型，支持在长文本数据上进行语义�
 
 其中q表示query，c表示content，w表示q中的词，![](http://latex.codecogs.com/gif.latex?z_k) 表示主题。
 
+#### 案例4：Query-Doc相似度
+
+![图3](https://github.com/baidu/Familia/wiki/img/figure3.png)
+
+在线广告场景中，我们需要计算用户查询和广告页面的语义相似度。这时可应用Sentence LDA，将广告页面中各个域的文本视为句子，如图3 所示（红框内容为句子）。我们首先通过主题模型学习得到广告的主题分布，再使用等式（1）计算用户查询和广告页面的语义相似度。该相似度可以作为一维特征，应用在更复杂的排序公式中。在图4中，对于一条query=“婚庆拍摄”，我们对比了不同策略召回的结果，其中左图为基线环境，右图则是引入Sentence LDA相似度（基于Sentence LDA计算query与广告页面的相似度）作为新特征后得到的结果。可以很明显看出，相比于基线，引入新特征后召回的结果更加符合query语义。
+
+![图4](https://github.com/baidu/Familia/wiki/img/figure4.png)
+
+#### 案例5: 文档关键词抽取
+
+我们在表示文档时，会抽取一些文档的关键词做标签（tag），这些tag在用户画像和推荐任务中往往扮演着重要角色。从文档中抽取关键词，常用的方法是利用词的TF和IDF信息，此外，还可利用LDA等主题模型，估计一个文档产生单词的概率作为该单词的重要度指标：
+
+![](http://latex.codecogs.com/gif.latex?p(w,d)=\sum_{k=1}^{K}p(w|z_k)p(z_k|d))
+
