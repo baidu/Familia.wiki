@@ -1,3 +1,5 @@
+**Familia** 内置两种类型语义匹配算法，分别为短文本-长文本语义匹配和长文本-长文本语义匹配。
+
 ## 短文本-长文本语义匹配计算
 
     sh run_semantic_matching_demo.sh # 运行语义匹配的demo
