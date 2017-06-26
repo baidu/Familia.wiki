@@ -39,12 +39,16 @@
     金华    0.00772971
     公安局  0.00678163
 
-其中，第一列表示LDA/SentenceLDA模型每个主题下的词，第二列的数值表示词在该主题下的重要程度。
-可通过更改脚本中`--item_topic_table_path`来指定LDA/SentenceLDA模型，`--vocabulary_path`配置对应的词表，`--top_k`和`--num_topics`来配置展现结果数以及模型对应的主题数目。
+脚本中具体的执行命令如下所示：
 
-    --vocabulary_path="./model/news/vocab_info.txt" --item_topic_table_path="./model/news/news_lda.model" --top_k=10 --num_topics=2000 # 选用新闻LDA主题模型，展现前10个结果
+    ./show_topic_demo --model_dir="./model/news/" --conf_file="lda.conf" --top_k=20
+
+其中，第一列表示主题模型每个主题下的关键词，第二列的数值表示词在该主题下的重要程度，默认按照重要性从高到低进行排序。
+可通过更改脚本中`--model_dir`来更改不同领域的主题模型，`--conf_file`配置该不同的主题模型，如LDA则使用`lda.conf`，SentenceLDA则使用`slda.conf`，`--top_k`用于配置展示主题关键词的数量。
 
 #### TWE模型的内容展现
+
+Topical Word Embedding (TWE) 模型的展现方式与传统LDA等主题模型有些许差别。由于TWE模型包含了一套受主题信号引导的词向量和主题向量，因此展示时着重对比*通过Embedding方式召回的主题词*结果和用*多项分布召回的主题词*的差别。
 
     sh run_topic_word_demo.sh # 运行主题词查询的demo
 
@@ -64,8 +68,8 @@
     对话会                             支持
     交流                               包括
 
-其中，第一列为基于embedding的结果，第二列为基于多项分布的结果，均按照在主题中的重要程度从大到小的顺序排序。
-可通过更改脚本中`--model_dir`和`--emb_file`的配置选择其他TWE模型，`--topic_words_file`配置主题模型的主题结果，如
+其中，第一列为基于Embedding召回的的主题词结果，第二列为基于多项分布的结果，均按照在主题中的重要程度从大到小的顺序排序。
+可通过更改脚本中`--model_dir`选择和`--emb_file`的配置选择其他TWE模型，`--topic_words_file`配置主题模型的主题结果，如
 
     --model_dir="./model/news/" --emb_file="news_twe_lda.model" --topic_words_file="topic_words.lda.txt" # 选用新闻LDA主题模型训练得到TWE模型以及对应的主题展现结果
 
