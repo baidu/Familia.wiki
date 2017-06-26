@@ -4,4 +4,4 @@ Demo涵盖了主页提及的两大类应用———语义表示和语义匹配�
 ## [语义匹配](https://github.com/baidu/Familia/wiki/语义匹配Demo使用文档)
 
 
-## [模型展现](https://github.com/baidu/Familia/wiki/%E6%A8%A1%E5%9E%8B%E5%86%85%E5%AE%B9%E5%B1%95%E7%8E%B0Demo%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)
+## [模型展现](https://github.com/baidu/Familia/wiki/模型展现Demo使用文档)
