@@ -2,12 +2,12 @@
 
 ## 短文本-长文本语义匹配计算
 
-    sh run_semantic_matching_demo.sh # 运行语义匹配的demo
+    sh run_query_doc_sim_demo.sh # 运行语义匹配的demo
 
 其中可选的参数有以下几个
 * `--model_dir` 选择不同语料的主题模型。
 * `--conf_file` 模型配置文件，可以选择LDA或者SLDA。
-* `--mode` 选择语义匹配的模式，`--mode=0`为短文本-长文本匹配模式，`--model=1`为长文本-长文本匹配模式。
+
 
 脚本默认采用短文本与长文本语义匹配计算模式，运行结果如下所示
 
