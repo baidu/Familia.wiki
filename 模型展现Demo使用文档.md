@@ -7,6 +7,7 @@
 #### LDA和SentenceLDA的内容展现
 
     sh run_show_topic_demo.sh # 查询LDA与SentenceLDA模型的主题词demo
+   
 
 执行程序后，通过标准流方式输入主题id，程序会返回该主题下最重要的K个词，LDA模型内容展现的结果如下所示：
 
