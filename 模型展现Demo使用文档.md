@@ -1,13 +1,19 @@
 ## 模型展现
 
-### 主题内容查询
+### LDA和SentenceLDA主题词展现
 
 主题内容查询demo展示三个模型的主题词结果。
 
 #### LDA和SentenceLDA的内容展现
 
     sh run_show_topic_demo.sh # 查询LDA与SentenceLDA模型的主题词demo
-   
+
+#### 参数说明
+* `--model_dir` 选择不同领域的的主题模型。
+* `--conf_file` 模型配置文件，可选的配置有lda.conf和slda.conf
+* `--top_k` 展示模型中某个主题下前K个最重要的词，默认为20。
+
+#### 运行示例
 
 执行程序后，通过标准流方式输入主题id，程序会返回该主题下最重要的K个词，LDA模型内容展现的结果如下所示：
 
@@ -24,7 +30,7 @@
     支持    0.0146714
     包括    0.014198
 
-同理，SentenceLDA模型内容展现结果如下所示：
+将运行参数修改为` --model_dir="./model/news/" --conf_file="slda.conf" --top_k=10` 可以展示SentenceLDA的模型结果：
 
     请输入主题编号(0-1999): 105
     ------------------------------
@@ -39,18 +45,18 @@
     金华    0.00772971
     公安局  0.00678163
 
-脚本中具体的执行命令如下所示：
-
-    ./show_topic_demo --model_dir="./model/news/" --conf_file="lda.conf" --top_k=20
-
-其中，第一列表示主题模型每个主题下的关键词，第二列的数值表示词在该主题下的重要程度，默认按照重要性从高到低进行排序。
-可通过更改脚本中`--model_dir`来更改不同领域的主题模型，`--conf_file`配置该不同的主题模型，如LDA则使用`lda.conf`，SentenceLDA则使用`slda.conf`，`--top_k`用于配置展示主题关键词的数量。
-
-#### TWE模型的内容展现
+### TWE模型的内容展现
 
 Topical Word Embedding (TWE) 模型的展现方式与传统LDA等主题模型有些许差别。由于TWE模型包含了一套受主题信号引导的词向量和主题向量，因此展示时着重对比*通过Embedding方式召回的主题词*结果和用*多项分布召回的主题词*的差别。
 
     sh run_topic_word_demo.sh # 运行主题词查询的demo
+
+#### 参数说明
+* `--model_dir` 选择不同领域的的主题模型。
+* `--emb_file` TWE模型的Embedding模型文件
+* `--topic_words_file` 传入LDA模型完整的主题词结果，用于与TWE模型进行结果对比。
+
+#### 运行示例
 
 执行程序后，通过标准流方式输入主题id，程序会返回每个主题下最重要的K个词, TWE模型内容展现的结果如下所示：
 
@@ -69,13 +75,19 @@ Topical Word Embedding (TWE) 模型的展现方式与传统LDA等主题模型有
     交流                               包括
 
 其中，第一列为基于Embedding召回的的主题词结果，第二列为基于多项分布的结果，均按照在主题中的重要程度从大到小的顺序排序。
-可通过更改脚本中`--model_dir`选择和`--emb_file`的配置选择其他TWE模型，`--topic_words_file`配置主题模型的主题结果，如
-
-    --model_dir="./model/news/" --emb_file="news_twe_lda.model" --topic_words_file="topic_words.lda.txt" # 选用新闻LDA主题模型训练得到TWE模型以及对应的主题展现结果
 
 ### 邻近词查询
 
+TWE模型中包含了词向量和主题向量，两类向量映射在同一空间中，因此可以与word2vec一样，使用embedding的方法召回语义相近的词汇。
+
     sh run_word_distance_demo.sh # 运行邻近词查询的demo
+
+#### 参数说明
+* `--model_dir` 选择不同领域的的主题模型。
+* `--emb_file` TWE模型的Embedding模型文件
+* `--top_k` 召回与输入词最接近的K个词。
+
+#### 运行示例
 
 执行程序后，通过标准流方式进行输入，每行为一个词，程序会输出每个词的最邻近的K个词。如下所示：
 
@@ -93,6 +105,4 @@ Topical Word Embedding (TWE) 模型的展现方式与传统LDA等主题模型有
     五人制            0.784913
     足球新闻          0.783203
 
-其中，每一行为一个词，数字表示该词与输入词的cosine距离，按照从大到小的顺序排序。可通过更改脚本中`--model_dir`配置选择其他模型，`--emb_file`配置选择对应的词向量模型文件，`--top_k`配置展现词的个数，如
-
-    ./word_distance_demo --model_dir="./model/news" --emb_file="news_twe_lda.model" --top_k=20
+这一demo与word2vec经典的近邻词查询原理一样，只是TWE的word embedding引入了主题这一信息，在词的距离上考虑了**主题**这一属性，因此语义聚合度相比word2vec来说会更高。
