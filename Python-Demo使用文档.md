@@ -17,10 +17,10 @@
 
 	$ sh run_query_doc_sim_demo.sh     # 配置模型目录，主题模型配置和TWE模型文件名:'model/news','lda.conf'和'news_twe_lda.model'
 
-## 寻求与目标词最相关的词语组
+## 寻求与目标词最相关的词
 
 	$ sh run_word_distance_demo.sh    # 配置TWE模型目录以及文件，使用新闻TWE模型:'model/news'和'news_twe_lda.model'	
 
-## 寻求与目标主题最相关的词语组
+## 寻求与目标主题最相关的词
 
 	$ sh run_topic_word_demo.sh    # 配置TWE模型目录以及文件，使用新闻TWE模型:'model/news'和'news_twe_lda.model'	
