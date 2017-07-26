@@ -1,4 +1,3 @@
-# Python Demo使用文档
 使用封装后的Python接口编写示例样例，Demo的功能与展现结果与C++ Demo基本一致，具体可参照[使用文档](https://github.com/baidu/Familia/wiki/Demo%E4%BD%BF%E7%94%A8%E6%96%87%E6%A1%A3)
 
 ## LDA模型推断
