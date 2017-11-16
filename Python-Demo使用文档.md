@@ -16,6 +16,15 @@
 
 	$ sh run_query_doc_sim_demo.sh     # 配置模型目录，主题模型配置和TWE模型文件名:'model/news','lda.conf'和'news_twe_lda.model'
 
+## 使用LDA计算关键词与文档的相关性
+
+	$ sh run_doc_keywords_demo.sh     # 配置模型目录以及模型配置，使用新闻LDA模型:'model/news'和'lda.conf'
+
+## 使用TWE计算关键词与文档的相关性
+
+        $ sh run_doc_keywords_twe_demo.sh     # 配置模型目录，主题模型配置和TWE模型文件名:'model/news','lda.conf'和'news_twe_lda.model'
+
+
 ## 寻求与目标词最相关的词
 
 	$ sh run_word_distance_demo.sh    # 配置TWE模型目录以及文件，使用新闻TWE模型:'model/news'和'news_twe_lda.model'	
